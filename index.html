@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced Landing Page</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Minimal essential styles to avoid layout breakage */
+    body{margin:0;font-family:Arial,sans-serif;line-height:1.5}
+    .container{max-width:1200px;margin:auto;padding:0 1rem}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 0}
+    .nav__list{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+    .nav__list a{text-decoration:none;color:#333}
+    .hero{background:#f5f5f5;padding:4rem 0;text-align:center}
+    .btn{display:inline-block;padding:0.75rem 1.5rem;background:#0066ff;color:#fff;border:none;border-radius:4px;cursor:pointer;text-decoration:none}
+    .features{padding:3rem 0;background:#fff}
+    .features__grid{display:flex;gap:2rem;flex-wrap:wrap}
+    .feature{flex:1 1 calc(33.333% - 2rem);background:#fafafa;padding:1.5rem;border-radius:8px;text-align:center}
+    .testimonials{background:#f0f0f0;padding:3rem 0}
+    .carousel{position:relative;overflow:hidden;height:150px}
+    .carousel__slide{position:absolute;top:0;left:0;width:100%;opacity:0;transition:opacity .5s}
+    .carousel__slide.active{opacity:1}
+    .carousel__controls{display:flex;justify-content:center;gap:1rem;margin-top:1rem}
+    .newsletter{padding:3rem 0;background:#fff;text-align:center}
+    .footer{background:#222;color:#ccc;padding:2rem 0;text-align:center}
+    .footer__links{display:flex;gap:1rem;justify-content:center;list-style:none;padding:0;margin:0}
+    .footer__links a{color:#ccc;text-decoration:none}
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header id="header">
+    <nav class="nav container">
+      <a href="#" class="logo">Brand</a>
+      <ul class="nav__list">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#newsletter">Subscribe</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero__content container">
+      <h1 class="hero__title">Revolutionize Your Workflow</h1>
+      <p class="hero__subtitle">Cutting‑edge solutions for modern businesses.</p>
+      <a href="#newsletter" class="btn btn--primary">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section__title">What We Offer</h2>
+      <div class="features__grid">
+        <article class="feature">
+          <i class="feature__icon">⚡</i>
+          <h3 class="feature__title">Fast Performance</h3>
+          <p class="feature__desc">Lightning‑fast load times and optimized code.</p>
+        </article>
+        <article class="feature">
+          <i class="feature__icon">🔒</i>
+          <h3 class="feature__title">Secure</h3>
+          <p class="feature__desc">End‑to‑end encryption and GDPR compliance.</p>
+        </article>
+        <article class="feature">
+          <i class="feature__icon">🌐</i>
+          <h3 class="feature__title">Global Reach</h3>
+          <p class="feature__desc">Multi‑language support and CDN delivery.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="testimonials">
+    <div class="container">
+      <h2 class="section__title">What Our Clients Say</h2>
+      <div class="carousel" id="carousel">
+        <div class="carousel__slide active">
+          <p class="testimonial__text">“This platform transformed our workflow.”</p>
+          <p class="testimonial__author">— Alex, CEO</p>
+        </div>
+        <div class="carousel__slide">
+          <p class="testimonial__text">“Fast, reliable, and easy to integrate.”</p>
+          <p class="testimonial__author">— Maya, CTO</p>
+        </div>
+        <div class="carousel__slide">
+          <p class="testimonial__text">“The support team is top‑notch.”</p>
+          <p class="testimonial__author">— Raj, Product Manager</p>
+        </div>
+      </div>
+      <div class="carousel__controls">
+        <button id="prevBtn" aria-label="Previous testimonial">‹</button>
+        <button id="nextBtn" aria-label="Next testimonial">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section id="newsletter" class="newsletter">
+    <div class="container">
+      <h2 class="section__title">Stay Updated</h2>
+      <form id="newsletterForm">
+        <input type="email" name="email" placeholder="Enter your email" required>
+        <button type="submit" class="btn btn--secondary">Subscribe</button>
+      </form>
+      <p class="newsletter__note">We respect your privacy. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <p>&copy; 2026 Brand. All rights reserved.</p>
+      <ul class="footer__links">
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Help</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // Carousel functionality
+    (function() {
+      const slides = document.querySelectorAll('.carousel__slide');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      let current = 0;
+
+      function showSlide(index) {
+        slides[current].classList.remove('active');
+        current = (index + slides.length) % slides.length;
+        slides[current].classList.add('active');
+      }
+
+      prevBtn.addEventListener('click', () => showSlide(current - 1));
+      nextBtn.addEventListener('click', () => showSlide(current + 1));
+
+      // Auto‑rotate every 5 seconds
+      setInterval(() => showSlide(current + 1), 5000);
+    })();
+
+    // Newsletter form handling
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = this.email.value.trim();
+      if (email) {
+        alert('Thank you for subscribing, ' + email + '!');
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html>
